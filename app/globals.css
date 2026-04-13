@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #080C18;
+  --color-foreground: #F0EDE8;
+  --color-navy: #080C18;
+  --color-navy-soft: #0D1325;
+  --color-navy-border: #1A2040;
+  --color-blue: #1E6FFF;
+  --color-blue-light: #5A9BFF;
+  --color-cyan: #00CFFF;
+  --color-muted: #8A8FA8;
+  --color-muted-soft: #3A4060;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080C18;
+  color: #F0EDE8;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', sans-serif;
+}
+
+/* Grid background pattern */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(30, 111, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 111, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Animated orb */
+@keyframes orb-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-25px, 30px) scale(1.08); }
+  66% { transform: translate(20px, -10px) scale(0.95); }
+}
+
+.orb {
+  border-radius: 50%;
+  filter: blur(80px);
+  position: absolute;
+  pointer-events: none;
+}
+
+.orb-1 {
+  animation: orb-float 12s ease-in-out infinite;
+}
+
+.orb-2 {
+  animation: orb-float-2 15s ease-in-out infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #1E6FFF 0%, #00CFFF 50%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Card hover glow */
+.card-glow {
+  transition: all 0.3s ease;
+  border: 1px solid #1A2040;
+}
+
+.card-glow:hover {
+  border-color: rgba(30, 111, 255, 0.4);
+  box-shadow: 0 0 40px rgba(30, 111, 255, 0.08), inset 0 0 40px rgba(30, 111, 255, 0.02);
+}
+
+/* Shine button */
+@keyframes shine {
+  from { transform: translateX(-100%) skewX(-15deg); }
+  to { transform: translateX(250%) skewX(-15deg); }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: shine 3s ease-in-out infinite;
+}
+
+/* Stat counter animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-appear {
+  animation: count-up 0.6s ease forwards;
+}
+
+/* Fade in on scroll */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fade-up 0.7s ease forwards;
+}
+
+/* Pillar card */
+.pillar-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, rgba(30, 111, 255, 0.2), rgba(0, 207, 255, 0.1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+/* Nav link hover */
+.nav-link:hover {
+  color: #F0EDE8 !important;
+}
+
+/* Contact form input focus */
+.contact-input:focus {
+  border-color: rgba(30, 111, 255, 0.5) !important;
+}
+
+/* Navigation */
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(8, 12, 24, 0.85);
+  border-bottom: 1px solid rgba(26, 32, 64, 0.8);
+}
+
+/* Pricing card featured */
+.featured-card {
+  background: linear-gradient(135deg, rgba(30, 111, 255, 0.12), rgba(0, 207, 255, 0.06));
+  border: 1px solid rgba(30, 111, 255, 0.35);
+}
+
+.featured-badge {
+  background: linear-gradient(135deg, #1E6FFF, #00CFFF);
+}
+
+/* Tag chip */
+.sector-chip {
+  background: rgba(30, 111, 255, 0.08);
+  border: 1px solid rgba(30, 111, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.sector-chip:hover {
+  background: rgba(30, 111, 255, 0.16);
+  border-color: rgba(30, 111, 255, 0.4);
+}
